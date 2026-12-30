@@ -8,9 +8,11 @@
   <style>
     :root {
       --bg: #050705;
+      --header-bg: rgba(5, 7, 5, 0.92);
+      --nav-bg: rgba(5, 7, 5, 0.96);
       --surface: #0e120e;
       --surface-2: #161c16;
-      --border: rgba(57, 255, 20, 0.25);
+      --border: rgba(57, 255, 20, 0.28);
       --border-focus: #39ff14;
       --text: #f0f5f0;
       --muted: #95a695;
@@ -29,7 +31,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -37,8 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(10px);
+      background: var(--header-bg);
       border-bottom: 2px solid var(--border);
       padding: 14px 16px;
       display: flex;
@@ -49,21 +50,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       font-weight: 900;
       font-size: 1.3rem;
       letter-spacing: 0.8px;
       color: var(--text);
     }
 
-    .brand-glow {
-      color: var(--accent-green);
-      text-shadow: 0 0 10px var(--accent-green-glow);
-    }
-
-    .brand-yellow {
-      color: var(--accent-yellow);
-    }
+    .brand-glow { color: var(--accent-green); }
+    .brand-yellow { color: var(--accent-yellow); }
 
     main {
       max-width: 780px;
@@ -80,13 +75,9 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
     }
 
-    .card-highlight {
-      border-color: var(--accent-green);
-      box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
-    }
+    .card-highlight { border-color: var(--accent-green); }
 
     .card h2 {
       font-size: 1.1rem;
@@ -116,11 +107,7 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
-    }
-
+    input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
     textarea { resize: vertical; min-height: 75px; }
 
     .btn {
@@ -136,33 +123,21 @@
       padding: 12px 18px;
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 0 15px var(--accent-green-glow);
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+      touch-action: manipulation;
     }
 
     .btn-block { width: 100%; margin-top: 16px; }
 
     .btn-secondary {
-      background: transparent;
+      background: var(--surface-2);
       color: var(--accent-yellow);
       border: 2px solid var(--accent-yellow);
-      box-shadow: 0 0 10px var(--accent-yellow-glow);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(247, 255, 0, 0.15);
-      box-shadow: 0 0 20px var(--accent-yellow-glow);
     }
 
     .btn-danger {
       background: transparent;
       color: var(--danger);
-      border: 1px solid rgba(255, 51, 51, 0.4);
+      border: 1px solid rgba(255, 51, 51, 0.5);
       padding: 6px 12px;
     }
 
@@ -175,7 +150,7 @@
 
     .theme-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -188,13 +163,10 @@
       padding: 12px;
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
+      touch-action: manipulation;
     }
 
-    .theme-btn.active {
-      border-color: var(--accent-yellow);
-      box-shadow: 0 0 12px var(--accent-yellow-glow);
-    }
+    .theme-btn.active { border-color: var(--accent-yellow); }
 
     .theme-swatches {
       display: flex;
@@ -206,7 +178,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .color-pickers {
@@ -229,8 +201,8 @@
 
     .color-field input[type="color"] {
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 6px;
       cursor: pointer;
       background: none;
@@ -251,13 +223,7 @@
       padding: 6px 12px;
       border-radius: 20px;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .chip:hover {
-      color: var(--accent-yellow);
-      border-color: var(--accent-yellow);
-      box-shadow: 0 0 8px var(--accent-yellow-glow);
+      touch-action: manipulation;
     }
 
     .knobs-grid {
@@ -280,7 +246,6 @@
       color: var(--muted);
       margin-top: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
       font-weight: 600;
     }
 
@@ -351,7 +316,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      background: var(--nav-bg);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -361,7 +326,7 @@
 
     nav.bottom-nav button {
       background: none;
-      border: none;
+      border: 1px solid transparent;
       color: var(--muted);
       font-size: 0.8rem;
       display: flex;
@@ -371,13 +336,13 @@
       padding: 6px 14px;
       border-radius: 8px;
       cursor: pointer;
-      transition: color 0.2s ease;
+      touch-action: manipulation;
     }
 
     nav.bottom-nav button.active {
       color: var(--accent-yellow);
       background: var(--surface-2);
-      border: 1px solid var(--accent-yellow);
+      border-color: var(--accent-yellow);
     }
 
     .file-input { display: none; }
@@ -392,7 +357,6 @@
   </header>
 
   <main>
-    <!-- TAB 1: GÉNÉRER -->
     <section id="tab-generate" class="tab-panel active">
       <div class="card card-highlight">
         <h2>Générateur de son</h2>
@@ -404,16 +368,16 @@
         <input id="song-input" type="text" placeholder="Ex : Metallica - Master of Puppets" />
 
         <div class="chips">
-          <button class="chip" onclick="quickFill('Nirvana - Come As You Are')">Come As You Are</button>
-          <button class="chip" onclick="quickFill('Metallica - Enter Sandman')">Enter Sandman</button>
-          <button class="chip" onclick="quickFill('Pink Floyd - Comfortably Numb')">Comfortably Numb</button>
-          <button class="chip" onclick="quickFill('Red Hot Chili Peppers - Californication')">Californication</button>
+          <button type="button" class="chip" data-song="Nirvana - Come As You Are">Come As You Are</button>
+          <button type="button" class="chip" data-song="Metallica - Enter Sandman">Enter Sandman</button>
+          <button type="button" class="chip" data-song="Pink Floyd - Comfortably Numb">Comfortably Numb</button>
+          <button type="button" class="chip" data-song="Red Hot Chili Peppers - Californication">Californication</button>
         </div>
 
         <label for="extra-notes">Précisions (optionnel : micro, accordage...)</label>
         <input id="extra-notes" type="text" placeholder="Ex : joué en chambre, Drop D" />
 
-        <button class="btn btn-block" id="btn-generate" onclick="generateTone()">⚡ GÉNÉRER LA CONFIG</button>
+        <button type="button" class="btn btn-block" id="btn-generate">⚡ GÉNÉRER LA CONFIG</button>
         <div id="gen-status" class="status"></div>
       </div>
 
@@ -423,7 +387,7 @@
             <h2 id="res-title" style="margin-bottom:2px; color:var(--accent-yellow);">Réglage</h2>
             <div id="res-subtitle" class="fav-meta"></div>
           </div>
-          <button class="btn btn-secondary" onclick="saveCurrentToFavorites()">★ Sauvegarder</button>
+          <button type="button" class="btn btn-secondary" id="btn-save-fav">★ Sauvegarder</button>
         </div>
 
         <div class="knobs-grid" id="res-knobs"></div>
@@ -434,7 +398,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: MON MATÉRIEL -->
     <section id="tab-rig" class="tab-panel">
       <div class="card">
         <h2>Définir mon Matériel (Rig)</h2>
@@ -447,12 +410,11 @@
         <label for="rig-pedals">Pédales / Multi-effets (séparés par des virgules)</label>
         <textarea id="rig-pedals" placeholder="Ex : Tube Screamer TS9, Boss DS-1"></textarea>
 
-        <button class="btn btn-block" onclick="saveRig()">💾 Enregistrer le Matériel</button>
+        <button type="button" class="btn btn-block" id="btn-save-rig">💾 Enregistrer le Matériel</button>
         <div id="rig-status" class="status"></div>
       </div>
     </section>
 
-    <!-- TAB 3: FAVORIS & SAUVEGARDES -->
     <section id="tab-favorites" class="tab-panel">
       <div class="card">
         <h2>Sauvegarde & Stockage (.json)</h2>
@@ -460,9 +422,9 @@
           Exportez vos réglages et votre matériel pour les garder au chaud sur Google Drive.
         </p>
         <div class="row-actions">
-          <button class="btn btn-secondary" onclick="exportData()">⬇ Exporter (.json)</button>
-          <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">⬆ Importer (.json)</button>
-          <input id="import-file" class="file-input" type="file" accept=".json,application/json" onchange="importData(event)" />
+          <button type="button" class="btn btn-secondary" id="btn-export">⬇ Exporter (.json)</button>
+          <button type="button" class="btn btn-secondary" id="btn-import-trigger">⬆ Importer (.json)</button>
+          <input id="import-file" class="file-input" type="file" accept=".json,application/json" />
         </div>
         <div id="backup-status" class="status"></div>
       </div>
@@ -473,15 +435,11 @@
       </div>
     </section>
 
-    <!-- TAB 4: RÉGLAGES (THÈMES, COULEURS & API) -->
     <section id="tab-settings" class="tab-panel">
       <div class="card">
         <h2>Thèmes prédéfinis</h2>
-        <p style="font-size:0.84rem;color:var(--muted);">
-          Choisissez une ambiance de départ, puis affinez chaque couleur juste en dessous.
-        </p>
         <div class="theme-grid" id="theme-presets">
-          <button type="button" class="theme-btn" data-theme="neon" onclick="applyThemePreset('neon')">
+          <button type="button" class="theme-btn" data-theme="neon">
             <strong>Néon &amp; Jaune</strong>
             <div class="theme-swatches">
               <span style="background:#050705"></span>
@@ -489,7 +447,7 @@
               <span style="background:#f7ff00"></span>
             </div>
           </button>
-          <button type="button" class="theme-btn" data-theme="studio" onclick="applyThemePreset('studio')">
+          <button type="button" class="theme-btn" data-theme="studio">
             <strong>Studio Doux</strong>
             <div class="theme-swatches">
               <span style="background:#111514"></span>
@@ -497,7 +455,7 @@
               <span style="background:#fde047"></span>
             </div>
           </button>
-          <button type="button" class="theme-btn" data-theme="daylight" onclick="applyThemePreset('daylight')">
+          <button type="button" class="theme-btn" data-theme="daylight">
             <strong>Atelier Clair</strong>
             <div class="theme-swatches">
               <span style="background:#f5f7f6"></span>
@@ -510,151 +468,353 @@
 
       <div class="card">
         <h2>Réglages des couleurs</h2>
-        <p style="font-size:0.84rem;color:var(--muted);">
-          Personnalisez l'arrière-plan, les cartes, le vert néon et le jaune électrique en direct.
-        </p>
         <div class="color-pickers">
           <div class="color-field">
-            <input type="color" id="pick-bg" value="#050705" oninput="updateColor('--bg', this.value)" />
+            <input type="color" id="pick-bg" value="#050705" />
             <label for="pick-bg">Fond Principal</label>
           </div>
           <div class="color-field">
-            <input type="color" id="pick-surface" value="#0e120e" oninput="updateColor('--surface', this.value)" />
+            <input type="color" id="pick-surface" value="#0e120e" />
             <label for="pick-surface">Cartes</label>
           </div>
           <div class="color-field">
-            <input type="color" id="pick-green" value="#39ff14" oninput="updateAccentGreen(this.value)" />
+            <input type="color" id="pick-green" value="#39ff14" />
             <label for="pick-green">Vert Néon</label>
           </div>
           <div class="color-field">
-            <input type="color" id="pick-yellow" value="#f7ff00" oninput="updateColor('--accent-yellow', this.value)" />
+            <input type="color" id="pick-yellow" value="#f7ff00" />
             <label for="pick-yellow">Jaune Électrique</label>
           </div>
         </div>
         <div class="row-actions">
-          <button type="button" class="btn btn-secondary" onclick="resetColors()">Réinitialiser les couleurs</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-colors">Réinitialiser les couleurs</button>
         </div>
       </div>
 
       <div class="card">
         <h2>Clé API Gemini (Optionnel)</h2>
-        <p style="font-size:0.84rem;color:var(--muted); line-height:1.4;">
-          Sans clé, l'application utilise son <strong>moteur interne ultra-rapide</strong> (100% gratuit).
-          Pour des calculs IA personnalisés poussés, insérez votre clé secrète ci-dessous.
-        </p>
         <label for="api-key-input">Clé API (AIza...)</label>
         <input id="api-key-input" type="password" placeholder="Collez votre clé API ici" />
         <div class="row-actions">
-          <button type="button" class="btn" onclick="saveApiKey()">Enregistrer</button>
-          <button type="button" class="btn btn-secondary" onclick="clearApiKey()">Désactiver</button>
+          <button type="button" class="btn" id="btn-save-api">Enregistrer</button>
+          <button type="button" class="btn btn-secondary" id="btn-clear-api">Désactiver</button>
         </div>
         <div id="settings-status" class="status"></div>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="active" data-tab="generate" onclick="switchTab('generate')">🎛️<span>Son</span></button>
-    <button data-tab="rig" onclick="switchTab('rig')">🎸<span>Rig</span></button>
-    <button data-tab="favorites" onclick="switchTab('favorites')">⭐<span>Favoris</span></button>
-    <button data-tab="settings" onclick="switchTab('settings')">⚙️<span>Réglages</span></button>
+  <nav class="bottom-nav" id="bottom-nav">
+    <button type="button" class="active" data-tab="generate">🎛️<span>Son</span></button>
+    <button type="button" class="active" style="display:none"></button>
+  </nav>
+  <nav class="bottom-nav" id="main-nav">
+    <button type="button" class="active" data-tab="generate">🎛️<span>Son</span></button>
+    <button type="button" data-tab="rig">🎸<span>Rig</span></button>
+    <button type="button" data-tab="favorites">⭐<span>Favoris</span></button>
+    <button type="button" data-tab="settings">⚙️<span>Réglages</span></button>
   </nav>
 
   <script>
-    const STORAGE_KEYS = {
-      rig: "tonecraft_rig_v1",
-      favorites: "tonecraft_favorites_v1",
-      apiKey: "tonecraft_api_key_v1",
-      colors: "tonecraft_colors_v1",
-      theme: "tonecraft_theme_v1"
-    };
-
-    const THEME_PRESETS = {
-      neon: {
-        "--bg": "#050705",
-        "--surface": "#0e120e",
-        "--surface-2": "#161c16",
-        "--text": "#f0f5f0",
-        "--muted": "#95a695",
-        "--accent-green": "#39ff14",
-        "--border-focus": "#39ff14",
-        "--accent-yellow": "#f7ff00"
-      },
-      studio: {
-        "--bg": "#111514",
-        "--surface": "#1a2220",
-        "--surface-2": "#222c29",
-        "--text": "#e6efea",
-        "--muted": "#9eb3a8",
-        "--accent-green": "#34d399",
-        "--border-focus": "#34d399",
-        "--accent-yellow": "#fde047"
-      },
-      daylight: {
-        "--bg": "#f5f7f6",
-        "--surface": "#ffffff",
-        "--surface-2": "#e9efec",
-        "--text": "#13201b",
-        "--muted": "#4b5d55",
-        "--accent-green": "#059669",
-        "--border-focus": "#059669",
-        "--accent-yellow": "#ca8a04"
-      }
-    };
-
-    let currentTone = null;
-
-    function getRig() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.rig)) || { guitar: "", amp: "", pedals: "" };
-      } catch {
-        return { guitar: "", amp: "", pedals: "" };
-      }
-    }
-
-    function getFavorites() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.favorites)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function switchTab(name) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
-      document.querySelectorAll("nav.bottom-nav button").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === name);
-      });
-      if (name === "favorites") renderFavorites();
-      if (name === "generate") updateRigSummary();
-    }
-
-    function updateRigSummary() {
-      const rig = getRig();
-      const parts = [rig.guitar, rig.amp].filter(Boolean);
-      document.getElementById("active-rig-summary").textContent =
-        parts.length ? parts.join(" • ") : "Non configuré.";
-    }
-
-    function saveRig() {
-      const rig = {
-        guitar: document.getElementById("rig-guitar").value.trim(),
-        amp: document.getElementById("rig-amp").value.trim(),
-        pedals: document.getElementById("rig-pedals").value.trim()
+    (function () {
+      const STORAGE_KEYS = {
+        rig: "tonecraft_rig_v1",
+        favorites: "tonecraft_favorites_v1",
+        apiKey: "tonecraft_api_key_v1",
+        colors: "tonecraft_colors_v1",
+        theme: "tonecraft_theme_v1"
       };
-      localStorage.setItem(STORAGE_KEYS.rig, JSON.stringify(rig));
-      updateRigSummary();
-      setStatus("rig-status", "Matériel mémorisé en local !");
-    }
 
-    function loadRigInputs() {
-      const rig = getRig();
-      document.getElementById("rig-guitar").value = rig.guitar || "";
-      document.getElementById("rig-amp").value = rig.amp || "";
-      document.getElementById("rig-pedals").value = rig.pedals || "";
-      updateRigSummary();
-    }
+      const THEME_PRESETS = {
+        neon: {
+          "--bg": "#050705",
+          "--header-bg": "rgba(5, 7, 5, 0.92)",
+          "--nav-bg": "rgba(5, 7, 5, 0.96)",
+          "--surface": "#0e120e",
+          "--surface-2": "#161c16",
+          "--text": "#f0f5f0",
+          "--muted": "#95a695",
+          "--accent-green": "#39ff14",
+          "--border-focus": "#39ff14",
+          "--accent-yellow": "#f7ff00"
+        },
+        studio: {
+          "--bg": "#111514",
+          "--header-bg": "rgba(17, 21, 20, 0.94)",
+          "--nav-bg": "rgba(17, 21, 20, 0.97)",
+          "--surface": "#1a2220",
+          "--surface-2": "#222c29",
+          "--text": "#e6efea",
+          "--muted": "#9eb3a8",
+          "--accent-green": "#34d399",
+          "--border-focus": "#34d399",
+          "--accent-yellow": "#fde047"
+        },
+        daylight: {
+          "--bg": "#f5f7f6",
+          "--header-bg": "rgba(245, 247, 246, 0.95)",
+          "--nav-bg": "rgba(245, 247, 246, 0.98)",
+          "--surface": "#ffffff",
+          "--surface-2": "#e9efec",
+          "--text": "#13201b",
+          "--muted": "#4b5d55",
+          "--accent-green": "#059669",
+          "--border-focus": "#059669",
+          "--accent-yellow": "#ca8a04"
+        }
+      };
 
-    function saveApiKey() {
-      const key = document.getElement
+      let currentTone = null;
+      let activeColors = Object.assign({}, THEME_PRESETS.neon);
+
+      // Supprime la barre dupliquée si présente
+      const ghostNav = document.getElementById("bottom-nav");
+      if (ghostNav) ghostNav.remove();
+
+      function safeReadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function getRig() {
+        return safeReadJson(STORAGE_KEYS.rig, { guitar: "", amp: "", pedals: "" });
+      }
+
+      function getFavorites() {
+        const list = safeReadJson(STORAGE_KEYS.favorites, []);
+        return Array.isArray(list) ? list : [];
+      }
+
+      function setStatus(id, msg, isError) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isError ? "status error" : "status";
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + name);
+        });
+        document.querySelectorAll("#main-nav button").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.tab === name);
+        });
+        if (name === "favorites") renderFavorites();
+        if (name === "generate") updateRigSummary();
+      }
+
+      function updateRigSummary() {
+        const rig = getRig();
+        const parts = [rig.guitar, rig.amp].filter(Boolean);
+        const el = document.getElementById("active-rig-summary");
+        if (el) el.textContent = parts.length ? parts.join(" • ") : "Non configuré.";
+      }
+
+      function syncPickers(map) {
+        const pairs = [
+          ["pick-bg", "--bg"],
+          ["pick-surface", "--surface"],
+          ["pick-green", "--accent-green"],
+          ["pick-yellow", "--accent-yellow"]
+        ];
+        pairs.forEach(function (pair) {
+          const input = document.getElementById(pair[0]);
+          if (input && map[pair[1]]) input.value = map[pair[1]];
+        });
+      }
+
+      function markActiveTheme(themeName) {
+        document.querySelectorAll(".theme-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.theme === themeName);
+        });
+      }
+
+      function applyColorMap(map, themeName) {
+        activeColors = Object.assign({}, THEME_PRESETS.neon, map || {});
+        Object.keys(activeColors).forEach(function (key) {
+          document.documentElement.style.setProperty(key, activeColors[key]);
+        });
+        safeWriteJson(STORAGE_KEYS.colors, activeColors);
+        syncPickers(activeColors);
+        try {
+          localStorage.setItem(STORAGE_KEYS.theme, themeName || "custom");
+        } catch (_) {}
+        markActiveTheme(themeName || "custom");
+        const meta = document.getElementById("meta-theme-color");
+        if (meta && activeColors["--bg"]) meta.setAttribute("content", activeColors["--bg"]);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function createKnobSVG(value) {
+        const clamped = Math.max(0, Math.min(10, Number(value) || 0));
+        const angle = -135 + (clamped / 10) * 270;
+        const green = activeColors["--accent-green"] || "#39ff14";
+        const yellow = activeColors["--accent-yellow"] || "#f7ff00";
+        const surface = activeColors["--surface-2"] || "#161c16";
+        return (
+          '<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">' +
+          '<circle cx="30" cy="30" r="24" fill="' + surface + '" stroke="' + green + '" stroke-width="2"/>' +
+          '<g transform="rotate(' + angle + ' 30 30)">' +
+          '<line x1="30" y1="30" x2="30" y2="12" stroke="' + yellow + '" stroke-width="4" stroke-linecap="round"/>' +
+          "</g></svg>"
+        );
+      }
+
+      function renderToneResult(tone) {
+        currentTone = tone;
+        document.getElementById("result-container").style.display = "block";
+        document.getElementById("res-title").textContent = tone.title;
+        document.getElementById("res-subtitle").textContent = tone.source || "";
+        document.getElementById("res-guitar").textContent = tone.guitar || "Micro chevalet, volume à fond.";
+        document.getElementById("res-pedals").textContent = tone.pedals || "Direct ampli.";
+        document.getElementById("res-tips").textContent = tone.tips || "Adaptez l'EQ selon l'acoustique.";
+
+        document.getElementById("res-knobs").innerHTML = (tone.knobs || []).map(function (k) {
+          return (
+            '<div class="knob-card">' +
+            createKnobSVG(k.value) +
+            '<div class="knob-label">' + escapeHtml(k.name) + "</div>" +
+            '<div class="knob-value">' + escapeHtml(k.value) + "/10</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function generateOfflineTone(song, rig, notes) {
+        const q = (song + " " + notes).toLowerCase();
+        let preset = {
+          knobs: [
+            { name: "Gain", value: 5 },
+            { name: "Low", value: 6 },
+            { name: "Mid", value: 6 },
+            { name: "High", value: 6 },
+            { name: "Rev", value: 3 }
+          ],
+          guitar: "Micro chevalet, volume 8/10.",
+          pedals: rig.pedals ? "Utilisez : " + rig.pedals : "Aucune pédale requise.",
+          tips: "Réglage standard polyvalent."
+        };
+
+        if (/metal|metallica|sandman|puppets|slayer|heavy|djent/.test(q)) {
+          preset.knobs = [
+            { name: "Gain", value: 8 },
+            { name: "Low", value: 7 },
+            { name: "Mid", value: 3 },
+            { name: "High", value: 7 },
+            { name: "Rev", value: 1 }
+          ];
+          preset.guitar = "Humbucker chevalet, volume & tonalité à 10.";
+          preset.pedals = rig.pedals ? "Boost/Drive actif : " + rig.pedals : "Boostez l'entrée de l'ampli.";
+          preset.tips = "Médiums creusés pour la rythmique.";
+        } else if (/nirvana|grunge|come as you are/.test(q)) {
+          preset.knobs = [
+            { name: "Gain", value: 6 },
+            { name: "Low", value: 6 },
+            { name: "Mid", value: 5 },
+            { name: "High", value: 7 },
+            { name: "Rev", value: 2 }
+          ];
+          preset.pedals = rig.pedals ? "Avec : " + rig.pedals : "Chorus léger sur couplet.";
+        } else if (/blues|hendrix|srv|clean|jazz|funk/.test(q)) {
+          preset.knobs = [
+            { name: "Gain", value: 3 },
+            { name: "Low", value: 5 },
+            { name: "Mid", value: 7 },
+            { name: "High", value: 6 },
+            { name: "Rev", value: 5 }
+          ];
+          preset.guitar = "Micro manche ou position intermédiaire.";
+        } else if (/solo|pink floyd|comfortably|lead/.test(q)) {
+          preset.knobs = [
+            { name: "Gain", value: 7 },
+            { name: "Low", value: 5 },
+            { name: "Mid", value: 8 },
+            { name: "High", value: 6 },
+            { name: "Rev", value: 6 }
+          ];
+          preset.guitar = "Micro manche pour un son chantant.";
+        }
+
+        return {
+          id: String(Date.now()),
+          title: song,
+          source: "Moteur Interne • " + (rig.amp || "Ampli"),
+          date: new Date().toLocaleDateString("fr-FR"),
+          knobs: preset.knobs,
+          guitar: preset.guitar,
+          pedals: preset.pedals,
+          tips: preset.tips
+        };
+      }
+
+      async function generateTone() {
+        const song = document.getElementById("song-input").value.trim();
+        const notes = document.getElementById("extra-notes").value.trim();
+        if (!song) {
+          setStatus("gen-status", "Entrez un morceau ou un style !", true);
+          return;
+        }
+
+        const rig = getRig();
+        let apiKey = "";
+        try { apiKey = localStorage.getItem(STORAGE_KEYS.apiKey) || ""; } catch (_) {}
+        const btn = document.getElementById("btn-generate");
+
+        if (!apiKey) {
+          renderToneResult(generateOfflineTone(song, rig, notes));
+          setStatus("gen-status", "Configuration générée !");
+          return;
+        }
+
+        btn.disabled = true;
+        setStatus("gen-status", "Calcul IA en cours...");
+
+        const prompt =
+          'Génère un réglage strict au format JSON pour "' + song + '". ' +
+          'Rig: guitare="' + rig.guitar + '", ampli="' + rig.amp + '", pédales="' + rig.pedals + '". ' +
+          'JSON uniquement: {"knobs":[{"name":"Gain","value":5},{"name":"Low","value":5},{"name":"Mid","value":5},{"name":"High","value":5},{"name":"Rev","value":3}],"guitar":"...","pedals":"...","tips":"..."}';
+
+        try {
+          const resp = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+              encodeURIComponent(apiKey),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+              })
+            }
+          );
+          if (!resp.ok) throw new Error("API");
+          const data = await resp.json();
+          const raw = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+            data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+            data.candidates[0].content.parts[0].text;
+          const parsed = JSON.parse(raw || "{}");
+          renderToneResult({
+            id: String(Date.now()),
+            title: song,
+            source: "Moteur IA Gemini",
+            date: new Date().toLocaleDateString("fr-FR"),
+            knobs: parsed.knobs || [],
+            guitar: parsed.guitar || "",
+            pedals: parsed.ped
