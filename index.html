@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f1115" id="meta-theme-color" />
-  <title>ToneCraft — Réglages Ampli & Instrument</title>
+  <meta name="theme-color" content="#050705" id="meta-theme-color" />
+  <title>ToneCraft — Studio Vert & Noir</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #181b22;
-      --surface-2: #222631;
-      --border: #2e3444;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #f59e0b;
-      --accent-hover: #fbbf24;
-      --accent-contrast: #111111;
-      --danger: #ef4444;
-      --success: #22c55e;
-      --radius: 14px;
+      --bg: #050705;
+      --surface: #0e120e;
+      --surface-2: #161c16;
+      --border: rgba(57, 255, 20, 0.25);
+      --border-focus: #39ff14;
+      --text: #f0f5f0;
+      --muted: #95a695;
+      --accent-green: #39ff14;
+      --accent-green-glow: rgba(57, 255, 20, 0.45);
+      --accent-yellow: #f7ff00;
+      --accent-yellow-glow: rgba(247, 255, 0, 0.35);
+      --danger: #ff3333;
+      --success: #00ff66;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,16 +29,16 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
-      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 90px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 5, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
       padding: 14px 16px;
       display: flex;
       align-items: center;
@@ -47,17 +49,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.3px;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.8px;
+      color: var(--text);
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+    .brand-glow {
+      color: var(--accent-green);
+      text-shadow: 0 0 10px var(--accent-green-glow);
+    }
+
+    .brand-yellow {
+      color: var(--accent-yellow);
     }
 
     main {
@@ -73,22 +77,31 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-highlight {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
     }
 
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       margin-bottom: 12px;
-      color: var(--text);
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
+      font-weight: 600;
     }
 
     input[type="text"], input[type="password"], select, textarea {
@@ -96,55 +109,68 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border-radius: 8px;
+      padding: 12px;
       font-size: 0.95rem;
       outline: none;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
     }
 
-    textarea { resize: vertical; min-height: 70px; }
+    textarea { resize: vertical; min-height: 75px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: var(--accent-contrast);
-      font-weight: 600;
+      background: var(--accent-green);
+      color: #050705;
+      font-weight: 800;
       border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
+      border-radius: 8px;
+      padding: 12px 18px;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: filter 0.15s ease;
+      box-shadow: 0 0 15px var(--accent-green-glow);
+      transition: all 0.2s ease;
     }
 
-    .btn:hover { filter: brightness(1.08); }
-    .btn-block { width: 100%; margin-top: 14px; }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn:hover {
+      background: #4dff26;
+      box-shadow: 0 0 25px var(--accent-green-glow);
+      transform: translateY(-1px);
     }
-    .btn-secondary:hover { filter: brightness(1.08); }
+
+    .btn-block { width: 100%; margin-top: 16px; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-yellow);
+      border: 2px solid var(--accent-yellow);
+      box-shadow: 0 0 10px var(--accent-yellow-glow);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(247, 255, 0, 0.15);
+      box-shadow: 0 0 20px var(--accent-yellow-glow);
+    }
+
     .btn-danger {
       background: transparent;
       color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 6px 10px;
-      font-size: 0.82rem;
+      border: 1px solid rgba(255, 51, 51, 0.4);
+      padding: 6px 12px;
     }
 
     .row-actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .chips {
@@ -158,124 +184,73 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.82rem;
-      padding: 6px 11px;
-      border-radius: 999px;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 20px;
       cursor: pointer;
-    }
-    .chip:hover { color: var(--text); border-color: var(--accent); }
-
-    /* Theme grid */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+      transition: all 0.2s ease;
     }
 
-    .theme-btn {
-      background: var(--surface-2);
-      border: 2px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .chip:hover {
+      color: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 8px var(--accent-yellow-glow);
     }
 
-    .theme-btn.active {
-      border-color: var(--accent);
-    }
-
-    .theme-preview {
-      display: flex;
-      gap: 4px;
-    }
-
-    .theme-swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .color-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .color-picker-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-    }
-
-    .color-picker-box input[type="color"] {
-      width: 34px;
-      height: 28px;
-      border: none;
-      background: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    /* Knobs grid */
     .knobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .knob-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
+      border-radius: 10px;
+      padding: 10px 4px;
       text-align: center;
     }
 
     .knob-label {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
     }
 
     .knob-value {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
       margin-top: 2px;
     }
 
     .info-line {
       font-size: 0.9rem;
       color: var(--text);
-      padding: 8px 10px;
+      padding: 10px 12px;
       background: var(--surface-2);
-      border-radius: 9px;
-      margin-top: 8px;
+      border-left: 3px solid var(--accent-yellow);
+      border-radius: 0 8px 8px 0;
+      margin-top: 10px;
     }
-    .info-line span { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 2px; }
+
+    .info-line span {
+      color: var(--accent-green);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
 
     .fav-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 12px;
       margin-top: 10px;
     }
@@ -287,21 +262,23 @@
       gap: 8px;
     }
 
-    .fav-title { font-weight: 600; font-size: 0.98rem; }
-    .fav-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .fav-title { font-weight: 800; font-size: 1rem; color: var(--text); }
+    .fav-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
     .empty {
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
-      padding: 20px 10px;
+      padding: 30px 10px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      margin-top: 10px;
     }
 
     .status {
       font-size: 0.85rem;
       color: var(--success);
-      margin-top: 8px;
-      min-height: 18px;
+      margin-top: 10px;
+      font-weight: 600;
     }
 
     .status.error { color: var(--danger); }
@@ -312,11 +289,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--surface);
+      background: rgba(5, 7, 5, 0.95);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
       z-index: 20;
     }
 
@@ -324,19 +301,21 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
       padding: 6px 14px;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: color 0.2s ease;
     }
 
     nav.bottom-nav button.active {
-      color: var(--accent);
+      color: var(--accent-yellow);
       background: var(--surface-2);
+      border: 1px solid var(--accent-yellow);
     }
 
     .file-input { display: none; }
@@ -345,57 +324,58 @@
 <body>
 
   <header>
-    <div class="brand"><span class="brand-dot"></span>ToneCraft</div>
-    <button class="btn btn-secondary" style="padding:7px 11px;font-size:0.8rem;" onclick="switchTab('settings')">Thèmes & API</button>
+    <div class="brand">
+      TONE<span class="brand-glow">CRAFT</span><span class="brand-yellow">.AI</span>
+    </div>
   </header>
 
   <main>
     <!-- TAB 1: GÉNÉRER -->
     <section id="tab-generate" class="tab-panel active">
-      <div class="card">
-        <h2>Générer un réglage</h2>
+      <div class="card card-highlight">
+        <h2>Générateur de son</h2>
         <p style="font-size:0.85rem;color:var(--muted);">
-          Matériel actif : <strong id="active-rig-summary" style="color:var(--text);">Non configuré</strong>
+          Rig actif : <strong id="active-rig-summary" style="color:var(--accent-yellow);">Non configuré</strong>
         </p>
 
-        <label for="song-input">Morceau / Artiste ou style recherché</label>
-        <input id="song-input" type="text" placeholder="Ex : Metallica - Master of Puppets (rythmique)" />
+        <label for="song-input">Morceau / Artiste recherché</label>
+        <input id="song-input" type="text" placeholder="Ex : Metallica - Master of Puppets" />
 
         <div class="chips">
           <button class="chip" onclick="quickFill('Nirvana - Come As You Are')">Come As You Are</button>
           <button class="chip" onclick="quickFill('Metallica - Enter Sandman')">Enter Sandman</button>
-          <button class="chip" onclick="quickFill('Pink Floyd - Comfortably Numb (solo)')">Comfortably Numb</button>
+          <button class="chip" onclick="quickFill('Pink Floyd - Comfortably Numb')">Comfortably Numb</button>
           <button class="chip" onclick="quickFill('Red Hot Chili Peppers - Californication')">Californication</button>
         </div>
 
-        <label for="extra-notes">Précisions (optionnel)</label>
-        <input id="extra-notes" type="text" placeholder="Ex : joué à bas volume en chambre, accordage Drop D" />
+        <label for="extra-notes">Précisions (optionnel : micro, accordage...)</label>
+        <input id="extra-notes" type="text" placeholder="Ex : joué en chambre, Drop D" />
 
-        <button class="btn btn-block" id="btn-generate" onclick="generateTone()">Générer les réglages</button>
+        <button class="btn btn-block" id="btn-generate" onclick="generateTone()">⚡ GÉNÉRER LA CONFIG</button>
         <div id="gen-status" class="status"></div>
       </div>
 
-      <div id="result-container" class="card" style="display:none;">
+      <div id="result-container" class="card card-highlight" style="display:none; border-color:var(--accent-yellow);">
         <div class="fav-header">
           <div>
-            <h2 id="res-title" style="margin-bottom:2px;">Réglage</h2>
+            <h2 id="res-title" style="margin-bottom:2px; color:var(--accent-yellow);">Réglage</h2>
             <div id="res-subtitle" class="fav-meta"></div>
           </div>
-          <button class="btn btn-secondary" style="padding:7px 12px;font-size:0.82rem;" onclick="saveCurrentToFavorites()">★ Sauvegarder</button>
+          <button class="btn btn-secondary" onclick="saveCurrentToFavorites()">★ Sauvegarder</button>
         </div>
 
         <div class="knobs-grid" id="res-knobs"></div>
 
-        <div class="info-line"><span>Guitare / Micros</span><div id="res-guitar"></div></div>
-        <div class="info-line"><span>Pédales & Chaîne d'effets</span><div id="res-pedals"></div></div>
-        <div class="info-line"><span>Conseils de réglage</span><div id="res-tips"></div></div>
+        <div class="info-line"><span>Configuration Micros & Guitare</span><div id="res-guitar"></div></div>
+        <div class="info-line"><span>Chaîne d'effets & Pédales</span><div id="res-pedals"></div></div>
+        <div class="info-line"><span>Conseils de jeu</span><div id="res-tips"></div></div>
       </div>
     </section>
 
     <!-- TAB 2: MON MATÉRIEL -->
     <section id="tab-rig" class="tab-panel">
       <div class="card">
-        <h2>Mon Matériel (Rig)</h2>
+        <h2>Définir mon Matériel (Rig)</h2>
         <label for="rig-guitar">Guitare / Basse (modèle & micros)</label>
         <input id="rig-guitar" type="text" placeholder="Ex : Fender Stratocaster HSS" />
 
@@ -403,9 +383,9 @@
         <input id="rig-amp" type="text" placeholder="Ex : Boss Katana 50 MkII" />
 
         <label for="rig-pedals">Pédales / Multi-effets (séparés par des virgules)</label>
-        <textarea id="rig-pedals" placeholder="Ex : Tube Screamer TS9, Boss DS-1, Cry Baby Wah, Delay"></textarea>
+        <textarea id="rig-pedals" placeholder="Ex : Tube Screamer TS9, Boss DS-1"></textarea>
 
-        <button class="btn btn-block" onclick="saveRig()">Enregistrer mon matériel</button>
+        <button class="btn btn-block" onclick="saveRig()">💾 Enregistrer le Matériel</button>
         <div id="rig-status" class="status"></div>
       </div>
     </section>
@@ -413,12 +393,12 @@
     <!-- TAB 3: FAVORIS & SAUVEGARDES -->
     <section id="tab-favorites" class="tab-panel">
       <div class="card">
-        <h2>Sauvegarde & Restauration (.json)</h2>
+        <h2>Sauvegarde & Stockage (.json)</h2>
         <p style="font-size:0.84rem;color:var(--muted);">
-          Vos réglages, votre matériel et votre thème sont sauvegardés localement. Exportez-les en <code>.json</code> pour en garder une copie sur Google Drive.
+          Exportez vos réglages et votre matériel pour les garder au chaud sur Google Drive.
         </p>
         <div class="row-actions">
-          <button class="btn" onclick="exportData()">⬇ Exporter (.json)</button>
+          <button class="btn btn-secondary" onclick="exportData()">⬇ Exporter (.json)</button>
           <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">⬆ Importer (.json)</button>
           <input id="import-file" class="file-input" type="file" accept=".json,application/json" onchange="importData(event)" />
         </div>
@@ -426,56 +406,24 @@
       </div>
 
       <div class="card">
-        <h2>Mes Favoris</h2>
+        <h2>Mes Sons Favoris</h2>
         <div id="favorites-list"></div>
       </div>
     </section>
 
-    <!-- TAB 4: THÈMES, COULEURS & CLÉ API -->
+    <!-- TAB 4: API & CONFIG -->
     <section id="tab-settings" class="tab-panel">
       <div class="card">
-        <h2>Thèmes & Couleurs personnalisées</h2>
-        <p style="font-size:0.84rem;color:var(--muted);">
-          Choisissez un thème prédéfini ou personnalisez vos couleurs ci-dessous. Tout est enregistré automatiquement.
+        <h2>Clé API Gemini (Optionnel)</h2>
+        <p style="font-size:0.84rem;color:var(--muted); line-height:1.4;">
+          Sans clé, l'application utilise son <strong>moteur interne ultra-rapide</strong> (100% gratuit).
+          Pour des calculs IA personnalisés poussés, insérez votre clé secrète ci-dessous.
         </p>
-        <div class="theme-grid" id="theme-grid"></div>
-
-        <label style="margin-top:14px;">Personnaliser manuellement</label>
-        <div class="color-row">
-          <div class="color-picker-box">
-            <span>Accent / Potards</span>
-            <input type="color" id="pick-accent" oninput="applyCustomColor('accent', this.value)" />
-          </div>
-          <div class="color-picker-box">
-            <span>Arrière-plan</span>
-            <input type="color" id="pick-bg" oninput="applyCustomColor('bg', this.value)" />
-          </div>
-          <div class="color-picker-box">
-            <span>Cartes / Menus</span>
-            <input type="color" id="pick-surface" oninput="applyCustomColor('surface', this.value)" />
-          </div>
-          <div class="color-picker-box">
-            <span>Texte</span>
-            <input type="color" id="pick-text" oninput="applyCustomColor('text', this.value)" />
-          </div>
-        </div>
+        <label for="api-key-input">Clé API (AIza...)</label>
+        <input id="api-key-input" type="password" placeholder="Collez votre clé API ici" />
         <div class="row-actions">
-          <button class="btn btn-secondary" onclick="selectTheme('studio')">Réinitialiser le thème</button>
-        </div>
-        <div id="theme-status" class="status"></div>
-      </div>
-
-      <div class="card">
-        <h2>Clé API Gemini (optionnelle)</h2>
-        <p style="font-size:0.84rem;color:var(--muted);line-height:1.45;">
-          Sans clé API, ToneCraft utilise un <strong>moteur de réglages hors-ligne</strong> intégré (instantané et 100 % gratuit).
-          Pour une génération IA personnalisée en ligne, vous pouvez saisir votre propre clé API Gemini (stockée uniquement sur votre téléphone).
-        </p>
-        <label for="api-key-input">Clé API Gemini (optionnelle)</label>
-        <input id="api-key-input" type="password" placeholder="AIza..." />
-        <div class="row-actions">
-          <button class="btn" onclick="saveApiKey()">Enregistrer la clé</button>
-          <button class="btn btn-secondary" onclick="clearApiKey()">Effacer la clé</button>
+          <button class="btn" onclick="saveApiKey()">Enregistrer</button>
+          <button class="btn btn-secondary" onclick="clearApiKey()">Désactiver</button>
         </div>
         <div id="settings-status" class="status"></div>
       </div>
@@ -483,171 +431,20 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="active" data-tab="generate" onclick="switchTab('generate')">🎛️<span>Générer</span></button>
-    <button data-tab="rig" onclick="switchTab('rig')">🎸<span>Matériel</span></button>
+    <button class="active" data-tab="generate" onclick="switchTab('generate')">🎛️<span>Son</span></button>
+    <button data-tab="rig" onclick="switchTab('rig')">🎸<span>Rig</span></button>
     <button data-tab="favorites" onclick="switchTab('favorites')">⭐<span>Favoris</span></button>
-    <button data-tab="settings" onclick="switchTab('settings')">🎨<span>Réglages</span></button>
+    <button data-tab="settings" onclick="switchTab('settings')">⚙️<span>API</span></button>
   </nav>
 
   <script>
     const STORAGE_KEYS = {
       rig: "tonecraft_rig_v1",
       favorites: "tonecraft_favorites_v1",
-      apiKey: "tonecraft_api_key_v1",
-      theme: "tonecraft_theme_v1"
-    };
-
-    const THEMES = {
-      studio: {
-        name: "Studio Sombre",
-        bg: "#0f1115",
-        surface: "#181b22",
-        surface2: "#222631",
-        border: "#2e3444",
-        text: "#f3f5f8",
-        muted: "#9aa3b2",
-        accent: "#f59e0b",
-        accentContrast: "#111111"
-      },
-      marshall: {
-        name: "Ampli Vintage",
-        bg: "#12100d",
-        surface: "#1c1813",
-        surface2: "#27211a",
-        border: "#3d3326",
-        text: "#f5eee4",
-        muted: "#b3a38f",
-        accent: "#d4af37",
-        accentContrast: "#12100d"
-      },
-      neon: {
-        name: "Synthwave",
-        bg: "#0b0718",
-        surface: "#150e2b",
-        surface2: "#20163d",
-        border: "#352663",
-        text: "#f4efff",
-        muted: "#a99bd1",
-        accent: "#ec4899",
-        accentContrast: "#ffffff"
-      },
-      ocean: {
-        name: "Bleu Scène",
-        bg: "#09131c",
-        surface: "#0f1e2c",
-        surface2: "#162b3d",
-        border: "#24435e",
-        text: "#eaf4fc",
-        muted: "#8eaac2",
-        accent: "#38bdf8",
-        accentContrast: "#08121a"
-      },
-      emerald: {
-        name: "Tube Screamer",
-        bg: "#0a1410",
-        surface: "#11211b",
-        surface2: "#183027",
-        border: "#264a3c",
-        text: "#ebfaf4",
-        muted: "#8fb5a6",
-        accent: "#10b981",
-        accentContrast: "#07140f"
-      },
-      light: {
-        name: "Clair",
-        bg: "#f4f5f7",
-        surface: "#ffffff",
-        surface2: "#eceef2",
-        border: "#d5dae3",
-        text: "#181b22",
-        muted: "#5b6475",
-        accent: "#d97706",
-        accentContrast: "#ffffff"
-      }
+      apiKey: "tonecraft_api_key_v1"
     };
 
     let currentTone = null;
-    let currentThemeState = { id: "studio", ...THEMES.studio };
-
-    function getContrastColor(hex) {
-      const clean = hex.replace("#", "");
-      if (clean.length !== 6) return "#111111";
-      const r = parseInt(clean.substring(0, 2), 16);
-      const g = parseInt(clean.substring(2, 4), 16);
-      const b = parseInt(clean.substring(4, 6), 16);
-      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      return lum > 0.58 ? "#111111" : "#ffffff";
-    }
-
-    function applyThemeVariables(t) {
-      const root = document.documentElement.style;
-      root.setProperty("--bg", t.bg);
-      root.setProperty("--surface", t.surface);
-      root.setProperty("--surface-2", t.surface2 || t.surface);
-      root.setProperty("--border", t.border || "#3c4459");
-      root.setProperty("--text", t.text);
-      root.setProperty("--muted", t.muted || "#9aa3b2");
-      root.setProperty("--accent", t.accent);
-      root.setProperty("--accent-contrast", t.accentContrast || getContrastColor(t.accent));
-      document.getElementById("meta-theme-color").setAttribute("content", t.bg);
-
-      document.getElementById("pick-accent").value = t.accent;
-      document.getElementById("pick-bg").value = t.bg;
-      document.getElementById("pick-surface").value = t.surface;
-      document.getElementById("pick-text").value = t.text;
-
-      // Re-render SVG knobs if a result is currently visible
-      if (currentTone) renderToneResult(currentTone);
-    }
-
-    function renderThemeGrid() {
-      const grid = document.getElementById("theme-grid");
-      grid.innerHTML = Object.entries(THEMES).map(([id, t]) => `
-        <button class="theme-btn ${currentThemeState.id === id ? "active" : ""}" onclick="selectTheme('${id}')">
-          <div class="theme-preview">
-            <span class="theme-swatch" style="background:${t.bg}"></span>
-            <span class="theme-swatch" style="background:${t.surface}"></span>
-            <span class="theme-swatch" style="background:${t.accent}"></span>
-          </div>
-          <span>${t.name}</span>
-        </button>
-      `).join("");
-    }
-
-    function selectTheme(id) {
-      const base = THEMES[id] || THEMES.studio;
-      currentThemeState = { id, ...base };
-      localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(currentThemeState));
-      applyThemeVariables(currentThemeState);
-      renderThemeGrid();
-      setStatus("theme-status", "Thème « " + base.name + " » appliqué.");
-    }
-
-    function applyCustomColor(key, value) {
-      currentThemeState = {
-        ...currentThemeState,
-        id: "custom",
-        [key]: value
-      };
-      if (key === "accent") {
-        currentThemeState.accentContrast = getContrastColor(value);
-      }
-      localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(currentThemeState));
-      applyThemeVariables(currentThemeState);
-      renderThemeGrid();
-      setStatus("theme-status", "Couleur personnalisée enregistrée.");
-    }
-
-    function loadSavedTheme() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.theme));
-        if (saved && saved.accent && saved.bg) {
-          currentThemeState = saved;
-        }
-      } catch {}
-      applyThemeVariables(currentThemeState);
-      renderThemeGrid();
-    }
 
     function getRig() {
       try {
@@ -679,7 +476,7 @@
       const rig = getRig();
       const parts = [rig.guitar, rig.amp].filter(Boolean);
       document.getElementById("active-rig-summary").textContent =
-        parts.length ? parts.join(" • ") : "Non configuré (onglet Matériel)";
+        parts.length ? parts.join(" • ") : "Non configuré.";
     }
 
     function saveRig() {
@@ -690,7 +487,7 @@
       };
       localStorage.setItem(STORAGE_KEYS.rig, JSON.stringify(rig));
       updateRigSummary();
-      setStatus("rig-status", "Matériel enregistré !");
+      setStatus("rig-status", "Matériel mémorisé en local !");
     }
 
     function loadRigInputs() {
@@ -704,13 +501,13 @@
     function saveApiKey() {
       const key = document.getElementById("api-key-input").value.trim();
       localStorage.setItem(STORAGE_KEYS.apiKey, key);
-      setStatus("settings-status", key ? "Clé enregistrée localement." : "Aucune clé enregistrée (mode hors-ligne actif).");
+      setStatus("settings-status", key ? "Clé enregistrée." : "Aucune clé. Mode rapide actif.");
     }
 
     function clearApiKey() {
       localStorage.removeItem(STORAGE_KEYS.apiKey);
       document.getElementById("api-key-input").value = "";
-      setStatus("settings-status", "Clé supprimée. Mode hors-ligne actif.");
+      setStatus("settings-status", "Clé supprimée. Moteur interne actif.");
     }
 
     function quickFill(text) {
@@ -727,16 +524,11 @@
     function createKnobSVG(value) {
       const clamped = Math.max(0, Math.min(10, Number(value) || 0));
       const angle = -135 + (clamped / 10) * 270;
-      const accentColor = currentThemeState.accent || "#f59e0b";
-      const surfaceColor = currentThemeState.surface || "#181b22";
-      const surface2Color = currentThemeState.surface2 || "#222631";
-      const borderColor = currentThemeState.border || "#3c4459";
       return `
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="26" fill="${surfaceColor}" stroke="${borderColor}" stroke-width="3"/>
-          <g transform="rotate(${angle} 32 32)">
-            <circle cx="32" cy="32" r="19" fill="${surface2Color}" stroke="${borderColor}" stroke-width="1.5"/>
-            <line x1="32" y1="32" x2="32" y2="15" stroke="${accentColor}" stroke-width="3.5" stroke-linecap="round"/>
+        <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" fill="#161c16" stroke="#39ff14" stroke-width="2"/>
+          <g transform="rotate(${angle} 30 30)">
+            <line x1="30" y1="30" x2="30" y2="12" stroke="#f7ff00" stroke-width="4" stroke-linecap="round"/>
           </g>
         </svg>
       `;
@@ -747,26 +539,22 @@
       document.getElementById("result-container").style.display = "block";
       document.getElementById("res-title").textContent = tone.title;
       document.getElementById("res-subtitle").textContent = tone.source || "";
-      document.getElementById("res-guitar").textContent = tone.guitar || "Micro chevalet recommandé, volume 8-10.";
-      document.getElementById("res-pedals").textContent = tone.pedals || "Direct dans l'ampli.";
-      document.getElementById("res-tips").textContent = tone.tips || "Ajustez le gain et les médiums à l'oreille selon votre pièce.";
+      document.getElementById("res-guitar").textContent = tone.guitar || "Micro chevalet, volume à fond.";
+      document.getElementById("res-pedals").textContent = tone.pedals || "Direct ampli.";
+      document.getElementById("res-tips").textContent = tone.tips || "Adaptez l'EQ selon l'acoustique de votre pièce.";
 
       const knobsEl = document.getElementById("res-knobs");
       knobsEl.innerHTML = (tone.knobs || []).map(k => `
         <div class="knob-card">
           ${createKnobSVG(k.value)}
           <div class="knob-label">${escapeHtml(k.name)}</div>
-          <div class="knob-value">${k.value} / 10</div>
+          <div class="knob-value">${k.value}/10</div>
         </div>
       `).join("");
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function generateOfflineTone(song, rig, notes) {
@@ -774,74 +562,74 @@
       let preset = {
         knobs: [
           { name: "Gain", value: 5 },
-          { name: "Bass", value: 6 },
+          { name: "Low", value: 6 },
           { name: "Mid", value: 6 },
-          { name: "Treble", value: 6 },
-          { name: "Reverb", value: 3 }
+          { name: "High", value: 6 },
+          { name: "Rev", value: 3 }
         ],
-        guitar: "Position intermédiaire ou manche, tonalité à 8/10.",
-        pedals: rig.pedals ? `Selon votre rig (${rig.pedals}) : léger overdrive ou compression si disponible.` : "Aucune pédale indispensable.",
-        tips: "Base polyvalente rock/pop. Montez le gain pour plus de mordant ou les médiums pour ressortir dans le mix."
+        guitar: "Micro chevalet, volume 8/10.",
+        pedals: rig.pedals ? `Utilisez : ${rig.pedals}` : "Aucune pédale requise.",
+        tips: "Réglage standard polyvalent. Ajustez le gain selon votre micro."
       };
 
-      if (/metal|metallica|sandman|puppets|slayer|slipknot|heavy|djent/.test(q)) {
+      if (/metal|metallica|sandman|puppets|slayer|heavy|djent/.test(q)) {
         preset = {
           knobs: [
             { name: "Gain", value: 8 },
-            { name: "Bass", value: 7 },
+            { name: "Low", value: 7 },
             { name: "Mid", value: 3 },
-            { name: "Treble", value: 7 },
-            { name: "Reverb", value: 1 }
+            { name: "High", value: 7 },
+            { name: "Rev", value: 1 }
           ],
-          guitar: "Micro chevalet (humbucker idéalement), volume à 10, tonalité à 9-10.",
-          pedals: rig.pedals ? `Activez un boost/overdrive devant l'ampli si présent dans : ${rig.pedals}.` : "Un noise gate ou un léger boost (drive bas, niveau haut) aide à serrer les graves.",
-          tips: "Médiums creusés pour le gros son rythmique. Si vous jouez en groupe, remontez les médiums vers 5."
+          guitar: "Humbucker chevalet, volume & tonalité à 10.",
+          pedals: rig.pedals ? `Boost/Drive actif : ${rig.pedals}` : "Boostez le devant de l'ampli pour serrer les basses.",
+          tips: "Médiums creusés pour la rythmique agressive. Remontez les médiums si vous jouez en groupe."
         };
-      } else if (/nirvana|grunge|come as you are|smells like/.test(q)) {
+      } else if (/nirvana|grunge|come as you are/.test(q)) {
         preset = {
           knobs: [
             { name: "Gain", value: 6 },
-            { name: "Bass", value: 6 },
+            { name: "Low", value: 6 },
             { name: "Mid", value: 5 },
-            { name: "Treble", value: 7 },
-            { name: "Reverb", value: 2 }
+            { name: "High", value: 7 },
+            { name: "Rev", value: 2 }
           ],
-          guitar: "Micro chevalet pour la saturation, volume 10.",
-          pedals: rig.pedals ? `Ajoutez un chorus (si dispo) et une distorsion franche (${rig.pedals}).` : "Chorus léger sur le couplet, distorsion/fuzz sur le refrain.",
-          tips: "Pour un son grunge authentique, gardez une attaque franche et un peu de brillance."
+          guitar: "Humbucker ou simple bobinage chevalet.",
+          pedals: rig.pedals ? `Avec : ${rig.pedals}` : "Chorus léger sur couplet, grosse satu sur refrain.",
+          tips: "Attaque franche au médiator."
         };
-      } else if (/blues|hendrix|srv|clean|jazz|rhcp|californication|funk/.test(q)) {
+      } else if (/blues|hendrix|srv|clean|jazz|funk/.test(q)) {
         preset = {
           knobs: [
             { name: "Gain", value: 3 },
-            { name: "Bass", value: 6 },
+            { name: "Low", value: 5 },
             { name: "Mid", value: 7 },
-            { name: "Treble", value: 6 },
-            { name: "Reverb", value: 4 }
+            { name: "High", value: 6 },
+            { name: "Rev", value: 5 }
           ],
-          guitar: "Micro manche ou position 4 (manche + milieu), volume à 8-9.",
-          pedals: rig.pedals ? `Un léger compresseur ou overdrive doux dans (${rig.pedals}).` : "Réverbe ressort modérée pour de l'espace.",
-          tips: "Restez à la limite du crunch (edge of breakup) pour jouer sur la dynamique du médiator."
+          guitar: "Micro manche ou position intermédiaire.",
+          pedals: rig.pedals ? `Dans votre rig : ${rig.pedals}` : "Compresseur ou overdrive très léger.",
+          tips: "Laisse respirer la dynamique de votre jeu aux doigts."
         };
       } else if (/solo|pink floyd|comfortably|lead/.test(q)) {
         preset = {
           knobs: [
             { name: "Gain", value: 7 },
-            { name: "Bass", value: 5 },
+            { name: "Low", value: 5 },
             { name: "Mid", value: 8 },
-            { name: "Treble", value: 6 },
-            { name: "Reverb", value: 5 }
+            { name: "High", value: 6 },
+            { name: "Rev", value: 6 }
           ],
-          guitar: "Micro manche pour un son chantant, ou chevalet pour plus d'agressivité.",
-          pedals: rig.pedals ? `Boost/Drive + Delay (350-450 ms) depuis votre rig : ${rig.pedals}.` : "Ajoutez un delay discret pour donner du sustain au solo.",
-          tips: "Les médiums poussés permettent au solo de traverser le mix sans monter le volume global."
+          guitar: "Micro manche pour un son chantant et chaud.",
+          pedals: rig.pedals ? `Chaîne : ${rig.pedals}` : "Delay (400ms) et boost mid.",
+          tips: "Les médiums hauts percent le mix sans monter le volume."
         };
       }
 
       return {
         id: Date.now().toString(),
         title: song,
-        source: "Mode hors-ligne • Adapté à " + (rig.amp || "votre ampli"),
+        source: "Moteur Interne • " + (rig.amp || "Ampli"),
         date: new Date().toLocaleDateString("fr-FR"),
         ...preset
       };
@@ -851,7 +639,7 @@
       const song = document.getElementById("song-input").value.trim();
       const notes = document.getElementById("extra-notes").value.trim();
       if (!song) {
-        setStatus("gen-status", "Indiquez d'abord un morceau ou un style.", true);
+        setStatus("gen-status", "Entrez un morceau ou un style !", true);
         return;
       }
 
@@ -862,17 +650,17 @@
       if (!apiKey) {
         const offline = generateOfflineTone(song, rig, notes);
         renderToneResult(offline);
-        setStatus("gen-status", "Réglage généré en mode hors-ligne.");
+        setStatus("gen-status", "Configuration générée !");
         return;
       }
 
       btn.disabled = true;
-      setStatus("gen-status", "Génération IA en cours...");
+      setStatus("gen-status", "Calcul IA en cours...");
 
-      const prompt = `Tu es un technicien guitare/basse. Donne un réglage concret au format JSON strict (sans markdown ni texte autour) pour le morceau/style "${song}".
-Matériel de l'utilisateur : Guitare="${rig.guitar || "non précisée"}", Ampli="${rig.amp || "non précisé"}", Pédales="${rig.pedals || "aucune"}". Précisions="${notes || "aucune"}".
-Format attendu :
-{"knobs":[{"name":"Gain","value":5},{"name":"Bass","value":5},{"name":"Mid","value":5},{"name":"Treble","value":5},{"name":"Reverb","value":3}],"guitar":"...","pedals":"...","tips":"..."}`;
+      const prompt = `Génère un réglage strict au format JSON pour le titre "${song}".
+Rig utilisateur : Guitare="${rig.guitar}", Ampli="${rig.amp}", Pédales="${rig.pedals}".
+Réponds exclusivement avec ce JSON :
+{"knobs":[{"name":"Gain","value":5},{"name":"Low","value":5},{"name":"Mid","value":5},{"name":"High","value":5},{"name":"Rev","value":3}],"guitar":"...","pedals":"...","tips":"..."}`;
 
       try {
         const resp = await fetch(
@@ -887,7 +675,7 @@ Format attendu :
           }
         );
 
-        if (!resp.ok) throw new Error("Erreur API (" + resp.status + ")");
+        if (!resp.ok) throw new Error("Erreur API");
         const data = await resp.json();
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
         const parsed = JSON.parse(rawText);
@@ -895,18 +683,18 @@ Format attendu :
         renderToneResult({
           id: Date.now().toString(),
           title: song,
-          source: "IA Gemini • " + (rig.amp || "Ampli standard"),
+          source: "Moteur IA Gemini",
           date: new Date().toLocaleDateString("fr-FR"),
           knobs: parsed.knobs || [],
           guitar: parsed.guitar || "",
           pedals: parsed.pedals || "",
           tips: parsed.tips || ""
         });
-        setStatus("gen-status", "Réglage IA généré !");
+        setStatus("gen-status", "Réglage IA prêt !");
       } catch (err) {
         const fallback = generateOfflineTone(song, rig, notes);
         renderToneResult(fallback);
-        setStatus("gen-status", "API indisponible (" + err.message + ") : réglage hors-ligne affiché.", true);
+        setStatus("gen-status", "Mode secours activé.", false);
       } finally {
         btn.disabled = false;
       }
@@ -921,7 +709,7 @@ Format attendu :
       }
       favs.unshift(currentTone);
       localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favs));
-      setStatus("gen-status", "Ajouté aux favoris !");
+      setStatus("gen-status", "Sauvegardé dans les favoris ⭐");
     }
 
     function deleteFavorite(id) {
@@ -935,14 +723,13 @@ Format attendu :
       if (!found) return;
       switchTab("generate");
       renderToneResult(found);
-      setStatus("gen-status", "Favori chargé.");
     }
 
     function renderFavorites() {
       const favs = getFavorites();
       const container = document.getElementById("favorites-list");
       if (!favs.length) {
-        container.innerHTML = `<div class="empty">Aucun favori enregistré pour le moment.</div>`;
+        container.innerHTML = `<div class="empty">Aucun favori pour l'instant.</div>`;
         return;
       }
       container.innerHTML = favs.map(f => `
@@ -950,11 +737,11 @@ Format attendu :
           <div class="fav-header">
             <div>
               <div class="fav-title">${escapeHtml(f.title)}</div>
-              <div class="fav-meta">${escapeHtml(f.date || "")} • ${escapeHtml(f.source || "")}</div>
+              <div class="fav-meta">${escapeHtml(f.date)} • ${escapeHtml(f.source)}</div>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-secondary" style="padding:6px 10px;font-size:0.8rem;" onclick="loadFavorite('${f.id}')">Ouvrir</button>
-              <button class="btn btn-danger" onclick="deleteFavorite('${f.id}')">Suppr.</button>
+            <div>
+              <button class="btn btn-secondary" style="padding:4px 10px;font-size:0.8rem;" onclick="loadFavorite('${f.id}')">Ouvrir</button>
+              <button class="btn btn-danger" onclick="deleteFavorite('${f.id}')">✕</button>
             </div>
           </div>
         </div>
@@ -964,43 +751,36 @@ Format attendu :
     function exportData() {
       const payload = {
         app: "ToneCraft",
-        exportedAt: new Date().toISOString(),
+        date: new Date().toISOString(),
         rig: getRig(),
-        favorites: getFavorites(),
-        theme: currentThemeState
+        favorites: getFavorites()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "tonecraft-sauvegarde.json";
+      a.download = "tonecraft-backup.json";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setStatus("backup-status", "Fichier tonecraft-sauvegarde.json téléchargé !");
+      setStatus("backup-status", "Fichier JSON exporté !");
     }
 
     function importData(event) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = (e) => {
         try {
-          const data = JSON.parse(reader.result);
+          const data = JSON.parse(e.target.result);
           if (data.rig) localStorage.setItem(STORAGE_KEYS.rig, JSON.stringify(data.rig));
           if (Array.isArray(data.favorites)) localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(data.favorites));
-          if (data.theme && data.theme.accent) {
-            currentThemeState = data.theme;
-            localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(currentThemeState));
-            applyThemeVariables(currentThemeState);
-            renderThemeGrid();
-          }
           loadRigInputs();
           renderFavorites();
           setStatus("backup-status", "Sauvegarde restaurée avec succès !");
         } catch {
-          setStatus("backup-status", "Fichier JSON invalide.", true);
+          setStatus("backup-status", "Erreur lors de la lecture", true);
         }
       };
       reader.readAsText(file);
@@ -1008,7 +788,6 @@ Format attendu :
     }
 
     // Init
-    loadSavedTheme();
     loadRigInputs();
     document.getElementById("api-key-input").value = localStorage.getItem(STORAGE_KEYS.apiKey) || "";
     renderFavorites();
