@@ -40,17 +40,22 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--header-bg);
-      border-bottom: 2px solid var(--border);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    <header>
+    <div class="brand">
+      TONE<span class="brand-glow">CRAFT</span><span class="brand-yellow">.AI</span>
+    </div>
+    <div class="header-logo" aria-label="Logo ToneCraft">
+      <!-- Option A : SVG inline (suit automatiquement tes couleurs personnalisées) -->
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="9" stroke="var(--accent-green)" stroke-width="2" fill="var(--surface-2)" />
+        <path d="M10 23V13l8 5-8 5Zm10-10h6M20 18h6M20 23h4" stroke="var(--accent-yellow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <!-- Option B : image locale / GitHub Pages (décommente et remplace Option A si tu as un fichier)
+      <img src="logo.png" alt="Logo ToneCraft" />
+      -->
+    </div>
+  </header>
 
     .brand {
       display: flex;
@@ -64,6 +69,26 @@
 
     .brand-glow { color: var(--accent-green); }
     .brand-yellow { color: var(--accent-yellow); }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-logo svg {
+      display: block;
+      filter: drop-shadow(0 0 8px var(--bg-glow-green));
+    }
+
+    .header-logo img {
+      height: 34px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
 
     main {
       max-width: 780px;
