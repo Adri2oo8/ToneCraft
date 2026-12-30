@@ -817,4 +817,206 @@
             date: new Date().toLocaleDateString("fr-FR"),
             knobs: parsed.knobs || [],
             guitar: parsed.guitar || "",
-            pedals: parsed.ped
+            pedals: parsed.pedals || "",
+            tips: parsed.tips || ""
+          });
+          setStatus("gen-status", "Réglage IA prêt !");
+        } catch (_) {
+          renderToneResult(generateOfflineTone(song, rig, notes));
+          setStatus("gen-status", "Mode secours activé.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function renderFavorites() {
+        const favs = getFavorites();
+        const container = document.getElementById("favorites-list");
+        if (!favs.length) {
+          container.innerHTML = '<div class="empty">Aucun favori pour l\'instant.</div>';
+          return;
+        }
+        container.innerHTML = favs.map(function (f) {
+          return (
+            '<div class="fav-item"><div class="fav-header"><div>' +
+            '<div class="fav-title">' + escapeHtml(f.title) + "</div>" +
+            '<div class="fav-meta">' + escapeHtml(f.date) + " • " + escapeHtml(f.source) + "</div>" +
+            '</div><div>' +
+            '<button type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:0.8rem;" data-open-fav="' + escapeHtml(f.id) + '">Ouvrir</button> ' +
+            '<button type="button" class="btn btn-danger" data-del-fav="' + escapeHtml(f.id) + '">✕</button>' +
+            "</div></div></div>"
+          );
+        }).join("");
+      }
+
+      // Événements
+      document.getElementById("main-nav").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-tab]");
+        if (btn) switchTab(btn.dataset.tab);
+      });
+
+      document.querySelectorAll(".chip[data-song]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.getElementById("song-input").value = chip.dataset.song;
+        });
+      });
+
+      document.getElementById("btn-generate").addEventListener("click", generateTone);
+
+      document.getElementById("btn-save-fav").addEventListener("click", function () {
+        if (!currentTone) return;
+        const favs = getFavorites();
+        if (favs.some(function (f) { return f.id === currentTone.id; })) {
+          setStatus("gen-status", "Déjà dans vos favoris.");
+          return;
+        }
+        favs.unshift(currentTone);
+        safeWriteJson(STORAGE_KEYS.favorites, favs);
+        setStatus("gen-status", "Sauvegardé dans les favoris ⭐");
+      });
+
+      document.getElementById("btn-save-rig").addEventListener("click", function () {
+        const rig = {
+          guitar: document.getElementById("rig-guitar").value.trim(),
+          amp: document.getElementById("rig-amp").value.trim(),
+          pedals: document.getElementById("rig-pedals").value.trim()
+        };
+        safeWriteJson(STORAGE_KEYS.rig, rig);
+        updateRigSummary();
+        setStatus("rig-status", "Matériel mémorisé en local !");
+      });
+
+      document.getElementById("favorites-list").addEventListener("click", function (e) {
+        const openBtn = e.target.closest("[data-open-fav]");
+        if (openBtn) {
+          const found = getFavorites().find(function (f) { return f.id === openBtn.dataset.openFav; });
+          if (found) {
+            switchTab("generate");
+            renderToneResult(found);
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-fav]");
+        if (delBtn) {
+          const next = getFavorites().filter(function (f) { return f.id !== delBtn.dataset.delFav; });
+          safeWriteJson(STORAGE_KEYS.favorites, next);
+          renderFavorites();
+        }
+      });
+
+      document.getElementById("theme-presets").addEventListener("click", function (e) {
+        const btn = e.target.closest(".theme-btn[data-theme]");
+        if (!btn) return;
+        const name = btn.dataset.theme;
+        applyColorMap(THEME_PRESETS[name] || THEME_PRESETS.neon, name);
+        setStatus("settings-status", 'Thème "' + name + '" appliqué.');
+      });
+
+      document.getElementById("pick-bg").addEventListener("input", function (e) {
+        applyColorMap(Object.assign({}, activeColors, { "--bg": e.target.value }), "custom");
+      });
+      document.getElementById("pick-surface").addEventListener("input", function (e) {
+        applyColorMap(Object.assign({}, activeColors, { "--surface": e.target.value }), "custom");
+      });
+      document.getElementById("pick-green").addEventListener("input", function (e) {
+        applyColorMap(Object.assign({}, activeColors, {
+          "--accent-green": e.target.value,
+          "--border-focus": e.target.value
+        }), "custom");
+      });
+      document.getElementById("pick-yellow").addEventListener("input", function (e) {
+        applyColorMap(Object.assign({}, activeColors, { "--accent-yellow": e.target.value }), "custom");
+      });
+
+      document.getElementById("btn-reset-colors").addEventListener("click", function () {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.colors);
+          localStorage.removeItem(STORAGE_KEYS.theme);
+        } catch (_) {}
+        applyColorMap(THEME_PRESETS.neon, "neon");
+        setStatus("settings-status", "Couleurs réinitialisées.");
+      });
+
+      document.getElementById("btn-save-api").addEventListener("click", function () {
+        const key = document.getElementById("api-key-input").value.trim();
+        try { localStorage.setItem(STORAGE_KEYS.apiKey, key); } catch (_) {}
+        setStatus("settings-status", key ? "Clé enregistrée." : "Aucune clé. Mode rapide actif.");
+      });
+
+      document.getElementById("btn-clear-api").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEYS.apiKey); } catch (_) {}
+        document.getElementById("api-key-input").value = "";
+        setStatus("settings-status", "Clé supprimée. Moteur interne actif.");
+      });
+
+      document.getElementById("btn-export").addEventListener("click", function () {
+        let theme = "neon";
+        try { theme = localStorage.getItem(STORAGE_KEYS.theme) || "neon"; } catch (_) {}
+        const payload = {
+          app: "ToneCraft",
+          date: new Date().toISOString(),
+          rig: getRig(),
+          favorites: getFavorites(),
+          theme: theme,
+          colors: activeColors
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "tonecraft-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus("backup-status", "Fichier JSON exporté !");
+      });
+
+      document.getElementById("btn-import-trigger").addEventListener("click", function () {
+        document.getElementById("import-file").click();
+      });
+
+      document.getElementById("import-file").addEventListener("change", function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (data.rig) safeWriteJson(STORAGE_KEYS.rig, data.rig);
+            if (Array.isArray(data.favorites)) safeWriteJson(STORAGE_KEYS.favorites, data.favorites);
+            if (data.colors) applyColorMap(data.colors, data.theme || "custom");
+            const rig = getRig();
+            document.getElementById("rig-guitar").value = rig.guitar || "";
+            document.getElementById("rig-amp").value = rig.amp || "";
+            document.getElementById("rig-pedals").value = rig.pedals || "";
+            updateRigSummary();
+            renderFavorites();
+            setStatus("backup-status", "Sauvegarde restaurée avec succès !");
+          } catch (_) {
+            setStatus("backup-status", "Erreur lors de la lecture", true);
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = "";
+      });
+
+      // Init
+      let savedTheme = "neon";
+      try { savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "neon"; } catch (_) {}
+      applyColorMap(safeReadJson(STORAGE_KEYS.colors, THEME_PRESETS.neon), savedTheme);
+
+      const rig = getRig();
+      document.getElementById("rig-guitar").value = rig.guitar || "";
+      document.getElementById("rig-amp").value = rig.amp || "";
+      document.getElementById("rig-pedals").value = rig.pedals || "";
+      updateRigSummary();
+
+      try {
+        document.getElementById("api-key-input").value = localStorage.getItem(STORAGE_KEYS.apiKey) || "";
+      } catch (_) {}
+      renderFavorites();
+    })();
+  </script>
+</body>
+</html>
