@@ -932,7 +932,11 @@
       });
 
       document.getElementById("btn-generate").addEventListener("click", generateTone);
-
+        document.getElementById("forceFallbackBtn").addEventListener("click", function () {
+          if (activeController) {
+          activeController.abort();
+          }
+        });
       document.getElementById("btn-save-fav").addEventListener("click", function () {
         if (!currentTone) return;
         const favs = getFavorites();
