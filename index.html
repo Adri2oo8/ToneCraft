@@ -37,7 +37,7 @@
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 92px;
-      transition: background-color 0.2s ease, color 0.2s ease
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     header {
@@ -385,10 +385,9 @@
 
         <button type="button" class="btn btn-block" id="btn-generate">⚡ GÉNÉRER LA CONFIG</button>
         <div id="gen-status" class="status"></div>
-         <button type="button" class="btn btn-secondary btn-block" id="forceFallbackBtn" style="display:none; margin-top:8px;">
-         Passer en mode secours
-         </button>
-
+        <button type="button" class="btn btn-secondary btn-block" id="forceFallbackBtn" style="display:none; margin-top:8px;">
+          Passer en mode secours
+        </button>
       </div>
 
       <div id="result-container" class="card card-highlight" style="display:none; border-color:var(--accent-yellow);">
@@ -532,9 +531,9 @@
       };
 
       let activeController = null;
-      
-      const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-flash"];
+      let manualFallbackRequested = false;
 
+      const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-flash"];
 
       const THEME_PRESETS = {
         neon: {
@@ -785,29 +784,47 @@
       async function callGeminiWithFallback(apiKey, prompt) {
         let lastError = "Erreur inconnue";
         for (let i = 0; i < GEMINI_MODELS.length; i += 1) {
+          if (manualFallbackRequested) {
+            const abortErr = new Error("Annulé par l'utilisateur");
+            abortErr.name = "AbortError";
+            throw abortErr;
+          }
+
           const model = GEMINI_MODELS[i];
           const url =
-           "https://generativelanguage.googleapis.com/v1beta/models/" +
-           encodeURIComponent(model) +
-           ":generateContent?key=" +
-           encodeURIComponent(apiKey);
+            "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" +
+            encodeURIComponent(model) +
+            ":generateContent?key=" +
+            encodeURIComponent(apiKey);
 
-         activeController = new AbortController();
-         let resp;
-         try {
-           resp = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            }),
-            signal: activeController.signal
-          });
-        } finally {
-          activeController = null;
-        }
+          activeController = new AbortController();
+          let resp;
+          try {
+            resp = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+              }),
+              signal: activeController.signal
+            });
+          } catch (err) {
+            if (manualFallbackRequested || (err && err.name === "AbortError")) {
+              const abortErr = new Error("Annulé par l'utilisateur");
+              abortErr.name = "AbortError";
+              throw abortErr;
+            }
+            throw err;
+          } finally {
+            activeController = null;
+          }
 
+          if (manualFallbackRequested) {
+            const abortErr = new Error("Annulé par l'utilisateur");
+            abortErr.name = "AbortError";
+            throw abortErr;
+          }
 
           if (resp.ok) {
             return { data: await resp.json(), model: model };
@@ -848,11 +865,14 @@
           return;
         }
 
+        manualFallbackRequested = false;
         btn.disabled = true;
         setStatus("gen-status", "Calcul IA en cours...");
         const fallbackBtn = document.getElementById("forceFallbackBtn");
-        if (fallbackBtn) fallbackBtn.style.display = "block";
-
+        if (fallbackBtn) {
+          fallbackBtn.disabled = false;
+          fallbackBtn.style.display = "block";
+        }
 
         const prompt =
           'Génère un réglage strict au format JSON pour "' + song + '". ' +
@@ -888,19 +908,23 @@
           setStatus("gen-status", "Réglage IA prêt (" + model + ") !");
         } catch (err) {
           renderToneResult(generateOfflineTone(song, rig, notes));
-      if (err && err.name === "AbortError") {
-        setStatus("gen-status", "Basculé manuellement en mode secours.", true);
-      } else {
-        setStatus(
-          "gen-status",
-          "Mode secours activé : " + (err && err.message ? err.message : "API indisponible"),
-          true
-        );
-      }
-    } finally {
-      const fallbackBtn = document.getElementById("forceFallbackBtn");
-      if (fallbackBtn) fallbackBtn.style.display = "none";
-      btn.disabled = false;
+          if (manualFallbackRequested || (err && err.name === "AbortError")) {
+            setStatus("gen-status", "Basculé manuellement en mode secours.", true);
+          } else {
+            setStatus(
+              "gen-status",
+              "Mode secours activé : " + (err && err.message ? err.message : "API indisponible"),
+              true
+            );
+          }
+        } finally {
+          manualFallbackRequested = false;
+          const fallbackBtnEnd = document.getElementById("forceFallbackBtn");
+          if (fallbackBtnEnd) {
+            fallbackBtnEnd.disabled = false;
+            fallbackBtnEnd.style.display = "none";
+          }
+          btn.disabled = false;
         }
       }
 
@@ -937,11 +961,19 @@
       });
 
       document.getElementById("btn-generate").addEventListener("click", generateTone);
-        document.getElementById("forceFallbackBtn").addEventListener("click", function () {
+
+      const forceFallbackBtn = document.getElementById("forceFallbackBtn");
+      if (forceFallbackBtn) {
+        forceFallbackBtn.addEventListener("click", function () {
+          manualFallbackRequested = true;
+          forceFallbackBtn.disabled = true;
+          setStatus("gen-status", "Bascule vers le mode secours...", true);
           if (activeController) {
-          activeController.abort();
+            activeController.abort();
           }
         });
+      }
+
       document.getElementById("btn-save-fav").addEventListener("click", function () {
         if (!currentTone) return;
         const favs = getFavorites();
