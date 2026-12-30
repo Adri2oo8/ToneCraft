@@ -30,6 +30,7 @@
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 90px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     header {
@@ -173,6 +174,33 @@
       margin-top: 14px;
     }
 
+    .color-pickers {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .color-field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-field input[type="color"] {
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: none;
+    }
+
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -283,7 +311,6 @@
 
     .status.error { color: var(--danger); }
 
-    /* Bottom navigation */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -411,8 +438,36 @@
       </div>
     </section>
 
-    <!-- TAB 4: API & CONFIG -->
+    <!-- TAB 4: THÈMES, COULEURS & API -->
     <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2>Palette personnalisée</h2>
+        <p style="font-size:0.84rem;color:var(--muted);">
+          Ajustez les couleurs de l'application selon vos préférences. Le changement est immédiat.
+        </p>
+        <div class="color-pickers">
+          <div class="color-field">
+            <input type="color" id="pick-bg" value="#050705" oninput="updateColor('--bg', this.value)" />
+            <label>Fond Principal</label>
+          </div>
+          <div class="color-field">
+            <input type="color" id="pick-surface" value="#0e120e" oninput="updateColor('--surface', this.value)" />
+            <label>Cartes</label>
+          </div>
+          <div class="color-field">
+            <input type="color" id="pick-green" value="#39ff14" oninput="updateColor('--accent-green', this.value); updateColor('--border-focus', this.value)" />
+            <label>Vert Néon</label>
+          </div>
+          <div class="color-field">
+            <input type="color" id="pick-yellow" value="#f7ff00" oninput="updateColor('--accent-yellow', this.value)" />
+            <label>Jaune Électrique</label>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-secondary" onclick="resetColors()">Réinitialiser les couleurs</button>
+        </div>
+      </div>
+
       <div class="card">
         <h2>Clé API Gemini (Optionnel)</h2>
         <p style="font-size:0.84rem;color:var(--muted); line-height:1.4;">
@@ -434,14 +489,23 @@
     <button class="active" data-tab="generate" onclick="switchTab('generate')">🎛️<span>Son</span></button>
     <button data-tab="rig" onclick="switchTab('rig')">🎸<span>Rig</span></button>
     <button data-tab="favorites" onclick="switchTab('favorites')">⭐<span>Favoris</span></button>
-    <button data-tab="settings" onclick="switchTab('settings')">⚙️<span>API</span></button>
+    <button data-tab="settings" onclick="switchTab('settings')">🎨<span>Réglages</span></button>
   </nav>
 
   <script>
     const STORAGE_KEYS = {
       rig: "tonecraft_rig_v1",
       favorites: "tonecraft_favorites_v1",
-      apiKey: "tonecraft_api_key_v1"
+      apiKey: "tonecraft_api_key_v1",
+      colors: "tonecraft_colors_v1"
+    };
+
+    const DEFAULT_COLORS = {
+      "--bg": "#050705",
+      "--surface": "#0e120e",
+      "--accent-green": "#39ff14",
+      "--accent-yellow": "#f7ff00",
+      "--border-focus": "#39ff14"
     };
 
     let currentTone = null;
@@ -508,6 +572,44 @@
       localStorage.removeItem(STORAGE_KEYS.apiKey);
       document.getElementById("api-key-input").value = "";
       setStatus("settings-status", "Clé supprimée. Moteur interne actif.");
+    }
+
+    // Gestion des couleurs
+    function updateColor(key, value) {
+      document.documentElement.style.setProperty(key, value);
+      const saved = loadColorsMap();
+      saved[key] = value;
+      saveColorsMap(saved);
+      document.getElementById("meta-theme-color").setAttribute("content", saved["--bg"] || "#050705");
+    }
+
+    function loadColorsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.colors)) || { ...DEFAULT_COLORS };
+      } catch {
+        return { ...DEFAULT_COLORS };
+      }
+    }
+
+    function saveColorsMap(map) {
+      localStorage.setItem(STORAGE_KEYS.colors, JSON.stringify(map));
+    }
+
+    function applySavedColors() {
+      const map = loadColorsMap();
+      Object.entries(map).forEach(([key, val]) => {
+        document.documentElement.style.setProperty(key, val);
+        if (key === "--bg") document.getElementById("pick-bg")?.value = val;
+        if (key === "--surface") document.getElementById("pick-surface")?.value = val;
+        if (key === "--accent-green") document.getElementById("pick-green")?.value = val;
+        if (key === "--accent-yellow") document.getElementById("pick-yellow")?.value = val;
+      });
+      document.getElementById("meta-theme-color").setAttribute("content", map["--bg"] || "#050705");
+    }
+
+    function resetColors() {
+      localStorage.removeItem(STORAGE_KEYS.colors);
+      applySavedColors();
     }
 
     function quickFill(text) {
@@ -664,7 +766,7 @@ Réponds exclusivement avec ce JSON :
 
       try {
         const resp = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.1-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -753,7 +855,8 @@ Réponds exclusivement avec ce JSON :
         app: "ToneCraft",
         date: new Date().toISOString(),
         rig: getRig(),
-        favorites: getFavorites()
+        favorites: getFavorites(),
+        colors: loadColorsMap()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -776,6 +879,10 @@ Réponds exclusivement avec ce JSON :
           const data = JSON.parse(e.target.result);
           if (data.rig) localStorage.setItem(STORAGE_KEYS.rig, JSON.stringify(data.rig));
           if (Array.isArray(data.favorites)) localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(data.favorites));
+          if (data.colors) {
+            saveColorsMap(data.colors);
+            applySavedColors();
+          }
           loadRigInputs();
           renderFavorites();
           setStatus("backup-status", "Sauvegarde restaurée avec succès !");
@@ -787,7 +894,8 @@ Réponds exclusivement avec ce JSON :
       event.target.value = "";
     }
 
-    // Init
+    // Initialisation
+    applySavedColors();
     loadRigInputs();
     document.getElementById("api-key-input").value = localStorage.getItem(STORAGE_KEYS.apiKey) || "";
     renderFavorites();
