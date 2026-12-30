@@ -64,6 +64,21 @@
 
     .brand-glow { color: var(--accent-green); }
     .brand-yellow { color: var(--accent-yellow); }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      height: 34px;
+      width: auto;
+      max-width: 130px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
 
     main {
       max-width: 780px;
@@ -359,6 +374,9 @@
   <header>
     <div class="brand">
       TONE<span class="brand-glow">CRAFT</span><span class="brand-yellow">.AI</span>
+    </div>
+    <div class="header-logo" aria-label="Logo ToneCraft">
+      <img src="Logo%20ToneCraft.png" alt="Logo ToneCraft" />
     </div>
   </header>
 
